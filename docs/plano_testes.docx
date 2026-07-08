@@ -1,0 +1,29 @@
+PLANO DE TESTES - GERENCIAMENTO DE ALMOXARIFADO
+
+# 1. Objetivo dos Testes
+Validar a regra de negócio central de movimentação de produtos: bloqueio de saída de quantidade superior ao saldo, sucesso em saídas possíveis e registro correto da movimentação (usuário, data/hora e atualização do saldo).
+
+# 2. Cenários Definidos
+Cenário 1: Saída com quantidade MAIOR que o saldo.
+Cenário 2: Saída com quantidade MENOR ou IGUAL ao saldo.
+Cenário 3: Tipo de movimentação inválida.
+
+# 3. Dados de Entrada
+Para os testes, usaremos o Produto ID=1 com Saldo Inicial de 50.
+Usuario: Operador (ID=1).
+
+## Cenário 1
+Entrada Request: { produto_id: 1, tipo: 'saida', quantidade: 60 }
+Resultado Esperado: Retornar HTTP 400. Mensagem: "Saída não permitida: estoque insuficiente. Disponível: 50. Solicitado: 60."
+
+## Cenário 2
+Entrada Request: { produto_id: 1, tipo: 'saida', quantidade: 20 }
+Resultado Esperado: Retornar HTTP 200. Mensagem de sucesso. Saldo deve ser reduzido para 30.
+
+## Cenário 3
+Entrada Request: { produto_id: 1, tipo: 'venda', quantidade: 10 }
+Resultado Esperado: Retornar HTTP 400 informando que o tipo de movimentação é inválido.
+
+# 4. Critérios de Sucess/Falha
+- Sucesso: Comportamentos idênticos ao esperado acima e banco atualizado.
+- Falha: API permite saldo negativo ou gera erro HTTP 500.

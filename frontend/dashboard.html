@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAEP ALMOXARIFADO - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="top-bar glass-effect" style="padding: 16px 24px; border-radius: 12px;">
+            <h2>StockX Almoxarifado</h2>
+            <div class="user-info">
+                <span id="userName">Carregando...</span>
+                <span class="badge" id="userProfile">---</span>
+                <button class="btn-outline" onclick="logout()">Sair</button>
+            </div>
+        </header>
+
+        <div class="toolbar">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Pesquisar produto por nome..." oninput="debounce(loadProdutos, 500)()">
+            </div>
+            <div>
+                <button class="btn-primary" onclick="openModal('modalProduto')">+ Novo Produto</button>
+            </div>
+        </div>
+
+        <div class="glass-effect" style="padding: 24px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome do Produto</th>
+                        <th>Descrição</th>
+                        <th>Saldo Disponível</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelaProdutos">
+                    <!-- Dinâmico -->
+                </tbody>
+            </table>
+            
+            <div id="pagination" style="text-align: center; margin-top: 16px; color: var(--text-muted);">
+                <!-- Dinâmico -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Novo Produto -->
+    <div class="modal-overlay" id="modalProduto">
+        <div class="modal-content glass-effect">
+            <button class="close-btn" onclick="closeModal('modalProduto')">×</button>
+            <h3>Adicionar Produto</h3>
+            <form id="formProduto">
+                <div class="input-group">
+                    <label>Nome do Produto</label>
+                    <input type="text" id="prodNome" required>
+                </div>
+                <div class="input-group">
+                    <label>Descrição</label>
+                    <input type="text" id="prodDesc">
+                </div>
+                <button type="submit" class="btn-primary">Salvar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Movimentação -->
+    <div class="modal-overlay" id="modalMov">
+        <div class="modal-content glass-effect">
+            <button class="close-btn" onclick="closeModal('modalMov')">×</button>
+            <h3>Registrar Movimentação</h3>
+            <div id="movError" class="error-msg" style="margin-bottom: 20px;"></div>
+            <form id="formMov">
+                <input type="hidden" id="movProdId">
+                <div class="input-group">
+                    <label>Tipo de Operação</label>
+                    <select id="movTipo" style="background: var(--dark-card); color: white; padding: 12px; border: 1px solid var(--glass-border); border-radius: 8px;">
+                        <option value="entrada">Entrada</option>
+                        <option value="saida">Saída</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Quantidade</label>
+                    <input type="number" id="movQtd" min="1" required>
+                </div>
+                <button type="submit" class="btn-primary">Confirmar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

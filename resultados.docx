@@ -1,0 +1,16 @@
+RESULTADO DOS TESTES - SISTEMA DE ALMOXARIFADO
+
+Cenário 1: Saída > Saldo (50 disp, req 60)
+Retorno da API: HTTP Status: 400
+Output: {"error":"Saída não permitida: estoque insuficiente. Disponível: 50. Solicitado: 60."}
+Conclusão: Sucesso. O sistema bloqueou a saída e retornou a mensagem de erro padronizada.
+
+Cenário 2: Saída <= Saldo (50 disp, req 20)
+Retorno da API: HTTP Status: 200
+Output: {"mensagem":"Movimentação registrada com sucesso."}
+Conclusão: Sucesso. O sistema permitiu a saída corretamente. O saldo foi atualizado.
+
+Cenário 3: Tipo Inválido (req 'venda')
+Retorno da API: HTTP Status: 400
+Output: {"error":"Tipo de movimentação inválido."}
+Conclusão: Sucesso. O sistema bloqueou o tipo não mapeado (apenas entrada/saida).

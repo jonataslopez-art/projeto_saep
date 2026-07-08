@@ -1,0 +1,2 @@
+Status: 400
+Output: {"error":"Saída não permitida: estoque insuficiente. Disponível: 50. Solicitado: 60."}

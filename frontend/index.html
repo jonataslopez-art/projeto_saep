@@ -1,0 +1,31 @@
+<!DOCTYPE strict html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAEP ALMOXARIFADO</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="login-container glass-effect">
+        <div class="login-header">
+            <h1>StockX Almoxarifado</h1>
+            <p>Gerencie seu estoque de forma eficiente.</p>
+        </div>
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" placeholder="nome@empresa.com" required>
+            </div>
+            <div class="input-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-primary">Acessar Sistema</button>
+        </form>
+        <div id="loginError" class="error-msg"></div>
+    </div>
+    <script src="auth.js"></script>
+</body>
+</html>

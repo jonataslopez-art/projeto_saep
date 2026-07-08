@@ -1,0 +1,2 @@
+Status: 400
+Output: {"error":"Tipo de movimentação inválido."}
